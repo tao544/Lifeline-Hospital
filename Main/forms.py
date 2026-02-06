@@ -12,4 +12,5 @@ class ContactForm(forms.ModelForm):
 class AppointmentForm(forms.ModelForm):
     class Meta:
         model= Appointment
-        fields=['name', 'email', 'phone']
+        fields=['name', 'email', 'phone', 'department', 'doctor', 'date','message']
+       

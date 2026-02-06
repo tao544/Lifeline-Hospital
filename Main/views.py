@@ -1,7 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.core.mail import send_mail
 from .forms import ContactForm
 from .forms import AppointmentForm
+from django.conf import settings
+
+
 
 def home(request):
     return render(request, "index.html")
@@ -16,6 +19,10 @@ def services(request):
     return render(request, "services.html")
 
 def doctors(request):
+    return render(request, "doctors.html")
+
+def doctors(request):
+    # doctor_name = re
     return render(request, "doctors.html")
 
 def contact(request):
@@ -73,33 +80,41 @@ def appointment(request):
 
 
 
-        request.POST._mutable=True
-        request.POST['message'] =request.POST.get('message')
+
+        # request.POST._mutable=True
+        # request.POST['message'] =request.POST.get('message')
         if form.is_valid():
-            contact= form.save()
-
-
+            appointment = form.save()
 
 
             send_mail(
-               subject = f"New Appointment Form: {contact.subject}",
+                from_email = f"Lifeline Appointment <{settings.EMAIL_HOST_USER}>",
+
+               subject = f"New Appointment Form",
                message = f"""
-            Name: {contact.name}
-            Email:{contact.email}
+            Name: {appointment.name}
+            Email:{appointment.email}
+            Phone: {appointment.phone}
+            Department: {appointment.department}
+            Doctor: {appointment.doctor}
+            Date: {appointment.date}
             Message:
-            {contact.message}
+            {appointment.message}
 
             """,
-                from_email ="Afrilearn contact form <no-reply@gmail.com>",
+            
                 recipient_list=["adeedraiment@gmail.com", ],
                 fail_silently=False
             )
+         
+        return render(request, "appointment.html", {"form": AppointmentForm(), "message_sent": True})
+     else:
 
-        message_sent=True
-        form =AppointmentForm()   
+        form =AppointmentForm()
+     return render(request, "appointment.html", {"form": form})   
 
 
-        return render(request, "appointment.html", {"form": form, "message_sent": message_sent})
 
 def faq(request):
     return render(request, "faq.html")
+

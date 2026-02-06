@@ -89,8 +89,21 @@
 
           <!-- Appointment Form -->
           <div class="col-lg-6">
+              {% if message_sent %}
+    <div class="alert alert-success text-center">
+      ✅ Your message has been sent successfully!
+    </div>
+  {% endif %}
+
+  {% if form.errors %}
+    <div class="alert alert-danger text-center">
+      ⚠️ Please correct the errors below and try again.
+    </div>
+  {% endif %}
+
             <div class="appointment-form-wrapper" data-aos="fade-up" data-aos-delay="200">
-              <form action="forms/appointment.php" method="post" class="appointment-form php-email-form">
+              <form action="{% url "appointment" %}" method="post" class="appointment-form">
+                {% csrf_token %}
                 <div class="row gy-3">
 
                   <div class="col-md-6">
@@ -106,15 +119,16 @@
                   </div>
 
                   <div class="col-md-6">
-                    <select name="department" class="form-select" required="">
+                    <select name="department" class="form-select" required>
                       <option value="">Select Department</option>
                       <option value="cardiology">Cardiology</option>
                       <option value="neurology">Neurology</option>
                       <option value="orthopedics">Orthopedics</option>
                       <option value="pediatrics">Pediatrics</option>
                       <option value="dermatology">Dermatology</option>
-                      <option value="general">General Medicine</option>
+                      <option value="general_medicine">General Medicine</option>
                     </select>
+
                   </div>
 
                   <div class="col-md-6">
@@ -122,15 +136,16 @@
                   </div>
 
                   <div class="col-md-6">
-                    <select name="doctor" class="form-select" required="">
+                    <select name="doctor" class="form-select" required>
                       <option value="">Select Doctor</option>
-                      <option value="dr-johnson">Dr. Sarah Johnson</option>
-                      <option value="dr-martinez">Dr. Michael Martinez</option>
-                      <option value="dr-chen">Dr. Lisa Chen</option>
-                      <option value="dr-patel">Dr. Raj Patel</option>
-                      <option value="dr-williams">Dr. Emily Williams</option>
-                      <option value="dr-thompson">Dr. David Thompson</option>
+                      <option value="sarah_johnson">Dr. Sarah Johnson</option>
+                      <option value="michael_martinez">Dr. Michael Martinez</option>
+                      <option value="lisa_chen">Dr. Lisa Chen</option>
+                      <option value="raj_patel">Dr. Raj Patel</option>
+                      <option value="emily_williams">Dr. Emily Williams</option>
+                      <option value="david_thompson">Dr. David Thompson</option>
                     </select>
+
                   </div>
 
                   <div class="col-12">
@@ -138,10 +153,6 @@
                   </div>
 
                   <div class="col-12">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your appointment request has been sent successfully. We will contact you shortly!</div>
-
                     <button type="submit" class="btn btn-appointment w-100">
                       <i class="bi bi-calendar-plus me-2"></i>Book Appointment
                     </button>
